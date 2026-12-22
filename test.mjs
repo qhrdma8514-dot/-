@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
+const read=p=>fs.readFileSync(new URL(p,import.meta.url),'utf8');
+execFileSync(process.execPath,['build.mjs','--check'],{cwd:new URL('.',import.meta.url),stdio:'inherit'});
+execFileSync(process.execPath,['--check','script.js'],{cwd:new URL('.',import.meta.url),stdio:'inherit'});
+const html=read('index.html'),js=read('script.js');
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(new Set(ids).size,ids.length);
+for(const id of ['home','about-section','schedule-section','form','price','notice','equipment','portfolio-section','portfolio-search'])assert.ok(ids.includes(id),id);
+for(const msg of ['hr-init-v1','hr-go-v1','hr-layout-v1'])assert.ok(js.includes(msg),msg);
+const videos=[...html.matchAll(/data-video="https:\/\/www\.youtube\.com\/embed\/([A-Za-z0-9_-]{11})/g)];
+assert.ok(videos.length>0);
+assert.equal((html.match(/class="video-launch"/g)||[]).length,videos.length);
+assert.equal((html.match(/<iframe\b/g)||[]).length,0);
+console.log('Static checks passed:',videos.length,'video launchers');
