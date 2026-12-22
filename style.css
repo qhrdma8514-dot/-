@@ -264,3 +264,12 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 #tab-mr-track .video-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:850px){#tab-mr-track .video-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){#tab-mr-track .video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+/* Compact mobile portfolio credits; preserve full work labels. */
+@media(max-width:620px){
+ #portfolio-section .video-grid,#portfolio-section .shorts-grid{align-items:start}
+ #portfolio-section .video-item,#portfolio-section .shorts-item{min-width:0}
+ #portfolio-section .video-info{min-width:0;min-height:0;margin-top:0;padding:5px 6px;gap:3px;align-items:center}
+ #portfolio-section .work-tag{min-width:0;max-width:100%;font-size:10px;line-height:1.3;letter-spacing:0;padding:3px 4px;white-space:normal;overflow-wrap:normal;word-break:keep-all}
+ #portfolio-section .external-icon{font-size:13px;padding:0 2px;flex:none}
+}
