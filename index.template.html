@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head><meta content="strict-origin-when-cross-origin" name="referrer"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HR SOUND / Vocal Mixing Studio</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="page-shell"><div class="wrapper">
+<!-- 1. 상단 스튜디오 브랜드 패널 -->
+<div class="brand-header-card">
+<img alt="HR SOUND Logo" class="brand-logo-img" onerror="this.style.display='none'" src="logo.jpg"/>
+<div class="brand-info"><div class="eyebrow">HR SOUND  /  INDEPENDENT MUSIC STUDIO</div>
+<div class="brand-title">HR SOUND</div>
+<div class="brand-subtitle">Vocal Editing / Mixing / Mastering</div>
+<div class="hero-jp" lang="ja">歌声を、ひとつの作品へ。</div><div class="brand-desc">
+        안녕하세요. 다양한 Sound 관련 작업을 제공해드리는 스튜디오 <strong>HR SOUND</strong>입니다.<br/>
+        다양한 작업물을 최대한 만족도 높게 제공해드리기 위해 최선을 다하고 있습니다.
+      </div>
+<div class="hero-actions"><button onclick="scrollToElement('portfolio-section')">작업물 듣기 ↗</button><button onclick="goPrice()">가격 및 견적</button><button onclick="scrollToElement('schedule-section')">작업 일정</button></div></div>
+<div aria-hidden="true" class="hero-art"><svg viewbox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><defs><lineargradient id="disc" x2="1" y2="1"><stop stop-color="#bcdfe0"></stop><stop offset=".5" stop-color="#ffe2ce"></stop><stop offset="1" stop-color="#a9d4e1"></stop></lineargradient></defs><circle cx="120" cy="120" fill="none" r="104" stroke="#a0c6ca" stroke-dasharray="2 7"></circle><circle cx="120" cy="120" fill="url(#disc)" r="89" stroke="#83b2bb"></circle>
+<g fill="none" opacity=".65" stroke="#83b2bb"><circle cx="120" cy="120" r="81"></circle><circle cx="120" cy="120" r="75"></circle><circle cx="120" cy="120" r="67"></circle><circle cx="120" cy="120" r="58"></circle><circle cx="120" cy="120" r="49"></circle></g><circle cx="120" cy="120" fill="#fffdfb" r="34" stroke="#a0c6ca"></circle><circle cx="120" cy="120" fill="#528d99" r="5"></circle><g stroke="#528d99" stroke-linecap="round" stroke-width="2"><path d="M101 119v7m7-12v17m7-23v28m10-24v20m7-15v10m7-8v6"></path></g><g fill="#78a9b3"><path d="M205 20l3 10 10 3-10 3-3 10-3-10-10-3 10-3zM25 173l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"></path><circle cx="218" cy="165" r="3"></circle><circle cx="31" cy="55" r="3"></circle></g></svg></div></div><div class="stats"><div class="stat"><strong>87</strong><small>보유 포트폴리오</small></div><div class="stat"><strong>3</strong><small>서비스 타입</small></div><div class="stat"><strong>5</strong><small>작업 카테고리</small></div></div>
+<!-- 2. 독립형 ABOUT STUDIO 카드 -->
+<div class="about-standalone-card" id="about-section">
+<h2> ABOUT HR SOUND </h2>
+<p>대구에서 녹음실을 운영하고 있으며 라이브 엔지니어링 및 Recording, Editing, Mix , Mastering 을 제공해 드리고 있습니다.</p>
+<div class="info-box">
+<strong>특징</strong><br/>
+       Pro Tools / Melodyne / Auto-Tune 기반 정밀 파형 튜닝<br/>
+       iZotope RX 11 &amp; Acon Digital &amp; Protools 수작업 립노이즈 및 미세 잡음 완벽 제어<br/>
+       1:1 디테일 피드백 반영 및 레퍼런스 or 엔지니어링 맞춤형 톤매칭/믹싱 제공
+    </div>
+</div><section class="schedule-card" id="schedule-section"><div class="section-kicker">COMMISSION / SCHEDULE</div><h2>작업 일정 <span class="schedule-jp" lang="ja">制作スケジュール</span></h2><div class="schedule-summary"><div><small>현재 접수 상태</small><strong id="schedule-status">접수 가능</strong></div><div><small>가장 빠른 작업 가능일</small><strong id="schedule-next">문의 후 안내</strong></div></div><div class="calendar-head"><button aria-label="이전 달" id="cal-prev" type="button">‹</button><strong aria-live="polite" id="cal-month"></strong><button aria-label="다음 달" id="cal-next" type="button">›</button><button id="cal-today" type="button">이번 달</button></div><div class="calendar-grid" id="calendar-grid"></div><div class="calendar-legend"><span><i class="dot open"></i>접수 가능</span><span><i class="dot busy"></i>작업 중</span><span><i class="dot full"></i>예약 마감</span><span><i class="dot off"></i>휴무</span><span><i class="dot unknown"></i>미정</span></div><div aria-live="polite" id="calendar-detail">날짜를 선택하면 전체 작업 일정 제목을 확인할 수 있습니다.</div><p aria-live="polite" class="schedule-foot" id="sync-note"></p><p class="schedule-foot">일정은 예약 확정 상황에 따라 변경될 수 있습니다. 정확한 작업 가능일은 아트머그 문의로 확인해 주세요.</p></section>
+<!-- 3. 메인 CONSOLE 레이아웃 -->
+<div class="container">
+<!-- 좌측 메뉴 -->
+<div class="menu-wrapper">
+<div class="scroll-hint">
+<span> 옆으로 스크롤하여 메뉴 이동</span>
+</div>
+<div class="menu">
+<div class="menu-header">
+<div class="eq-bars">
+<div class="eq-bar"></div>
+<div class="eq-bar"></div>
+<div class="eq-bar"></div>
+</div>
+          CONSOLE
+        </div>
+<div class="menu-inner">
+<button class="tab-btn active" onclick="openTab('form', this)">문의 양식</button>
+<button class="tab-btn" onclick="openTab('price', this)">Price &amp; Type</button>
+<button class="tab-btn" onclick="openTab('notice', this)">Notice</button>
+<button class="tab-btn" onclick="openTab('equipment', this)">장비 List</button>
+<button class="tab-btn scroll-link-btn" onclick="scrollToElement('portfolio-section')"> Portfolio</button>
+</div>
+</div>
+</div>
+<!-- 우측 메인 콘텐츠 패널 -->
+<div class="content">
+<!-- FORM -->
+<div class="tab-panel active" id="form">
+<h2> 문의 양식</h2>
+<p style="color:#ea580c; font-weight:bold; margin-bottom:12px;"> 아래 안내사항을 읽으신 뒤 내용 작성 및 녹음 파일과 함께 문의 바랍니다.</p>
+<div class="form-box">
+<strong>1. 곡 제목 / 원곡 링크</strong><br/>
+          (작업 곡 제목 및 원곡 유튜브/링크 기입)<br/><br/>
+<strong>2. 업로드 예정 플랫폼 주소</strong><br/>
+          (YouTube, SoundCloud 등 게시 플랫폼 주소)<br/><br/>
+<strong>3. 보컬 에디팅 및 인공화음 여부</strong><br/>
+          - 기본적으로 원곡 기반 기계음이 느껴지지 않는 선에서 타이트하게 보정합니다.<br/>
+          - 부른 느낌을 살린 자연스러운 연출 희망 시 별도 세부사항 기재 (미필요시 'X').<br/>
+          - 인공화음 추가 필요 여부 기입.<br/><br/>
+<strong>4. 작업 방향 및 요청 사항 (선택 Type 기재)</strong><br/>
+          원하시는 사운드 톤앤매너, 레퍼런스, 분위기('묵직하게', '시원하게' 등) 작성.<br/>
+          (별도 요청이 없을 시 엔지니어의 해석과 스타일에 따라 진행됩니다)<br/><br/>
+<strong>5. 빠른마감 여부</strong><br/>
+          (빠른마감 필요 시 기입)
+        </div><button class="copy-btn" onclick="copyForm(this)" style="margin-top:14px" type="button">문의 양식 복사</button>
+</div>
+<!-- PRICE & TYPE -->
+<div class="tab-panel" id="price">
+<h2> PRICE &amp; TYPE</h2>
+<p>작업 난이도 및 보컬 에디팅 디테일에 따른 세부 Type 구분 및 가격 안내입니다.</p><div class="estimate"><div class="eyebrow">ESTIMATE / 예상 견적</div><div class="estimate-grid"><label>작업 타입<select id="est-type"><option>Standard</option><option>Premium</option><option>Lite</option></select></label><label>작업 범위<select id="est-service"><option value="both">Edit + Mix + Master</option><option value="edit">Edit</option><option value="mix">Mix + Master</option></select></label><label>참여 인원<input id="est-people" max="100" min="1" type="number" value="1"/></label><label>인공화음<select id="est-harmony"><option value="0">추가 없음</option><option value="30000">원곡 기반 인공화음 (+30,000원)</option></select></label><label>빠른 마감<select id="est-rush"><option value="1">일반 마감 (×1)</option><option value="1.5">5일 이내 1차 완성본 (×1.5)</option><option value="2">3일 이내 1차 완성본 (×2)</option><option value="2.5">24시간 이내 1차 완성본 (×2.5)</option></select></label></div><p id="est-breakdown" aria-live="polite"></p><output aria-live="polite" id="est-result"></output><p>기본 작업비와 인공화음 비용 합계에 빠른 마감 배율을 적용합니다. 빠른 마감은 1차 완성본 기준이며, 가능 여부 및 최종 견적은 문의 시 확정됩니다.</p></div>
+<!-- Premium Type -->
+<h3><span class="badge badge-premium">Premium</span> Premium Type</h3>
+<p style="font-weight:700; color:#4f46e5; margin-bottom:8px;">
+           @@PRICE:Premium@@
+        </p>
+<details>
+<summary>Premium Type 세부 작업 공정</summary>
+<div class="type-desc">
+<strong> Edit:</strong> Pro Tools 기반 정밀 파형튠(박자) → Melodyne Studio → Auto Tune Graph Mode &amp; Repitch → Pro Tools Pencil Tool &amp; iZotope RX 11 / Acon Digital (립노이즈 및 잡음 수작업 일대일 제거) → Inst &amp; Vocal Rough Mix<br/>
+<strong> Mix:</strong> Vocal Automation (곡의 기승전결에 따른 세밀한 보컬 수작업 제어로 타격감과 감정선 극대화) → 레퍼런스 맞춤 톤매칭 → 전체 밸런스 조정 → Mix Bus 작업<br/>
+<strong> Master:</strong> 단순히 볼륨을 높이는 것에 그치지 않고 전체적인 입체감과 완성도를 끌어올리는 정밀 마스터링
+          </div>
+</details>
+<!-- Premium 예시 영상 3개 -->
+<div class="video-grid" style="margin-top: 14px; margin-bottom: 28px;">
+<div class="video-item">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/blEmA-0HnC4" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/blEmA-0HnC4/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
+<div class="video-info"><span class="work-tag">Premium Sample 01</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=blEmA-0HnC4" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
+</div>
+<div class="video-item">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/vqYD50L4fXo" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/vqYD50L4fXo/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
+<div class="video-info"><span class="work-tag">Premium Sample 02</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=vqYD50L4fXo" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
+</div>
+<div class="video-item">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/VSWv_l3lMY8" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/VSWv_l3lMY8/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
+<div class="video-info"><span class="work-tag">Premium Sample 03</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=VSWv_l3lMY8" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
+</div>
+</div>
+<!-- Standard Type -->
+<h3><span class="badge badge-standard">Standard</span> Standard Type (기본 단독)</h3>
+<p style="font-weight:700; color:#4f46e5; margin-bottom:8px;">
+           @@PRICE:Standard@@
+        </p>
+<details>
+<summary>Standard Type 세부 작업 공정</summary>
+<div class="type-desc">
+<strong> Edit:</strong> Melodyne Studio (음정 &amp; 박자) → Auto Tune Graph Mode &amp; Repitch → iZotope RX 11 / Acon Digital (잡음 일괄 제거) → Inst &amp; Vocal Rough Mix<br/>
+<strong> Mix:</strong> 레퍼런스 및 보컬에 맞춘 이상적인 톤매칭 → 전체 밸런스 조정 → Mix Bus 작업<br/>
+<strong> Master:</strong> 레퍼런스 기준 완성도 높은 밸런스 마스터링
+          </div>
+</details>
+<!-- Standard 예시 영상 3개 -->
+<div class="video-grid" style="margin-top: 14px; margin-bottom: 28px;">
+<div class="video-item">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/gxQaAxLDk3c" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/gxQaAxLDk3c/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
+<div class="video-info"><span class="work-tag">Standard Sample 01</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=gxQaAxLDk3c" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
+</div>
+<div class="video-item">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/Cebmc2rVvBo" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/Cebmc2rVvBo/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
+<div class="video-info"><span class="work-tag">Standard Sample 02</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=Cebmc2rVvBo" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
+</div>
+<div class="video-item">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/yLfPaoGvKns" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/yLfPaoGvKns/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
+<div class="video-info"><span class="work-tag">Standard Sample 03</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=yLfPaoGvKns" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
+</div>
+</div>
+<!-- Lite Type -->
+<h3><span class="badge badge-lite">Lite</span> Lite Type</h3>
+<p style="font-weight:700; color:#4f46e5; margin-bottom:8px;">
+           @@PRICE:Lite@@
+        </p>
+<details>
+<summary>Lite Type 세부 작업 공정</summary>
+<div class="type-desc">
+            Lite Type은 박자 수정을 최소화하고 음정 보정 위주로 진행됩니다. HR Sound 독자 프리셋을 적용하여 가볍게 작업하시거나 연출감을 테스트하기에 적합합니다.<br/>
+<strong> Edit:</strong> Melodyne Studio → iZotope RX 11 / Acon Digital (잡음 일괄 제거) → Inst &amp; Vocal Rough Mix<br/>
+<strong> Mix/Master:</strong> 독자 프리셋 적용 → 밸런스 조정 → 러프 마스터링
+          </div>
+</details>
+<!-- Lite 예시 영상 1개 + 준비중 2개 -->
+<div class="video-grid" style="margin-top: 14px;">
+<div class="video-item">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/-VPYWgE49tw" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/-VPYWgE49tw/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
+<div class="video-info"><span class="work-tag">Lite Sample 01</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=-VPYWgE49tw" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
+</div>
+<div class="sns-card placeholder" style="min-height: auto; height: 100%;">
+<div class="placeholder-content">
+<div class="placeholder-text">COMING SOON</div>
+<div class="placeholder-subtext">샘플 영상 준비 중입니다.</div>
+</div>
+</div>
+<div class="sns-card placeholder" style="min-height: auto; height: 100%;">
+<div class="placeholder-content">
+<div class="placeholder-text">COMING SOON</div>
+<div class="placeholder-subtext">샘플 영상 준비 중입니다.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- NOTICE -->
+<div class="tab-panel" id="notice">
+<h2> NOTICE</h2>
+<ul>
+<li><strong>수정 횟수:</strong> 기본 3회 무료 제공 (이후 추가금 발생). 피드백 전달 시 한 번에 정리해서 전달 부탁드립니다. (작업자 과실 수정은 횟수 차감 제외)</li>
+<li><strong>작업 기한:</strong> 솔로 및 듀엣 기준 1차 결과물 전달까지 <strong>5일 ~ 최대 2주</strong> 소요됩니다.</li>
+<li><strong>기본 트랙 수:</strong> MR 제외 메인 보컬 포함 <strong>최대 5트랙</strong> 기준입니다. (LR 분할, 숨소리 분할 트랙은 1트랙으로 산정)</li>
+<li><strong>기본 적용 Type:</strong> 별도 지정이 없으실 경우 <u>Standard 타입</u>으로 진행됩니다.</li>
+<li><strong>작업물은 포트폴리오로 사용될 수 있음을 미리 말씀드립니다.</strong></li>
+</ul>
+</div>
+<!-- EQUIPMENT LIST -->
+<div class="tab-panel" id="equipment">
+<h2> 장비 List</h2>
+<p>HR SOUND의 보컬 에디팅, 믹싱 및 마스터링에 사용하는 하드웨어와 소프트웨어 환경입니다.</p>
+@@EQUIPMENT@@
+</div>
+</div>
+</div>
+<!-- 4. 하단 독립 포트폴리오 섹션 -->
+<div class="portfolio-section" id="portfolio-section">
+<h2> PORTFOLIO ARCHIVE </h2><p class="local-video-note" hidden="" id="local-video-note">로컬 HTML 파일에서는 YouTube 재생이 제한될 수 있습니다. GitHub Pages에서 확인하거나 영상 카드의 ↗ 버튼으로 원본을 열어 주세요.</p>
+<!-- 모바일 스크롤 안내 문구 -->
+<div class="scroll-hint">
+<span> 옆으로 스크롤하여 메뉴 이동</span>
+</div>
+<!-- 서브 탭 Navigation -->
+<div class="sub-tab-nav">
+<button class="sub-tab-btn active" onclick="openSubTab('tab-mr-track', this)"> MR Track Work</button>
+<button class="sub-tab-btn" onclick="openSubTab('tab-master', this)"> Master Work</button>
+<button class="sub-tab-btn" onclick="openSubTab('tab-shorts', this)"> Shorts &amp; Clip</button>
+<button class="sub-tab-btn" onclick="openSubTab('tab-multitrack', this)"> Multi-Track Work</button>
+<button class="sub-tab-btn" onclick="openSubTab('tab-livetrack', this)"> Live Track Work</button>
+</div><div class="tools-row"><input aria-label="포트폴리오 검색" id="portfolio-search" placeholder="현재 카테고리 내 곡명 / 아티스트 / 작업 유형 검색" type="search"/><span aria-live="polite" class="result-count" id="result-count"></span></div>
+<!-- ================================================================= -->
+<!-- 1. MR Track Work (Solo, Duet, Group) -->
+<!-- ================================================================= -->
+<div class="sub-tab-content active" id="tab-mr-track">
+<!-- 빠른 이동 하이퍼링크 버튼 -->
+<div class="quick-jump-nav">
+<span class="quick-jump-label">빠른 이동:</span>
+<button class="quick-jump-btn" onclick="scrollToElement('section-solo')">Solo</button>
+<button class="quick-jump-btn" onclick="scrollToElement('section-duet')">Duet</button>
+<button class="quick-jump-btn" onclick="scrollToElement('section-group')">Group</button>
+</div>
+<!-- [1-1] Solo Section -->
+<div class="section-divider" id="section-solo"> Solo</div>
+<div class="video-grid">
+@@PORTFOLIO:mr-solo@@
+</div>
+<!-- [1-2] Duet Section -->
+<div class="section-divider" id="section-duet"> Duet</div>
+<div class="video-grid">
+@@PORTFOLIO:mr-duet@@
+</div>
+<!-- [1-3] Group Section -->
+<div class="section-divider" id="section-group"> Group</div>
+<div class="video-grid">
+@@PORTFOLIO:mr-group@@
+</div>
+</div>
+<!-- ================================================================= -->
+<!-- 2. Master Work -->
+<!-- ================================================================= -->
+<div class="sub-tab-content" id="tab-master">
+<div class="video-grid">
+@@PORTFOLIO:master@@
+</div>
+</div>
+<!-- ================================================================= -->
+<!-- 3. Shorts & Clip -->
+<!-- ================================================================= -->
+<div class="sub-tab-content" id="tab-shorts">
+<!-- [3-1] YouTube Shorts Section -->
+<div class="section-divider"> YouTube Shorts</div>
+<div class="shorts-grid">
+@@PORTFOLIO:shorts@@
+</div>
+<!-- [3-2] Twitter / X Clips Section -->
+<div class="section-divider"> Twitter / X Clips(음질 열화시 X에서 시청하기로 들어주세요!)</div>
+<div class="sns-grid">
+@@PORTFOLIO:social@@
+</div>
+</div>
+<!-- ================================================================= -->
+<!-- 4. Multi-Track Work -->
+<!-- ================================================================= -->
+<div class="sub-tab-content" id="tab-multitrack">
+<div class="video-grid">
+@@PORTFOLIO:multitrack@@
+</div>
+</div>
+<!-- ================================================================= -->
+<!-- 5. Live Track Work -->
+<!-- ================================================================= -->
+<div class="sub-tab-content" id="tab-livetrack">
+<!-- [5-1] Live Performance (YouTube) Section -->
+<div class="section-divider">Live Performance (YouTube)</div>
+<div class="video-grid" style="margin-bottom: 24px;">
+@@PORTFOLIO:live-youtube@@
+</div>
+<!-- [5-2] Live Clips (Twitter / X) Section -->
+<div class="section-divider">Live Clips (Twitter / X)(음질 열화시 X에서 시청하기로 들어주세요!)</div>
+<div class="sns-grid">
+@@PORTFOLIO:live-social@@
+</div>
+</div>
+</div>
+<footer class="footer">HR SOUND · VOCAL EDITING / MIXING / MASTERING</footer></div></div>
+<!-- Twitter Widgets 스크립트 -->
+<script async="" charset="utf-8" src="https://platform.twitter.com/widgets.js"></script>
+<script src="./script.js"></script>
+</body>
+</html>

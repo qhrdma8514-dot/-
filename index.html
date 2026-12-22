@@ -5,266 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>HR SOUND / Vocal Mixing Studio</title>
-<style>
-:root{
-  color-scheme:dark;
-  --bg:#120f1d;
-  --bg2:#1b1430;
-  --panel:rgba(28,22,46,.78);
-  --panel-strong:rgba(38,30,64,.92);
-  --panel-soft:rgba(255,255,255,.04);
-  --line:rgba(214,194,255,.18);
-  --line-strong:rgba(255,189,235,.32);
-  --txt:#f8f6ff;
-  --muted:#c9c0e5;
-  --accent:#f0a8ff;
-  --accent2:#99f6ff;
-  --accent3:#d3b4ff;
-  --soft:#2c2346;
-  --soft2:#201933;
-  --shadow:0 16px 44px rgba(0,0,0,.28);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  min-height:100vh;
-  background:
-    radial-gradient(circle at 12% 12%, rgba(255,163,231,.20) 0, transparent 28%),
-    radial-gradient(circle at 88% 10%, rgba(153,246,255,.14) 0, transparent 24%),
-    radial-gradient(circle at 70% 85%, rgba(211,180,255,.13) 0, transparent 24%),
-    linear-gradient(180deg,#100d19 0%,#161225 55%,#0e0c17 100%);
-  color:var(--txt);
-  font:15px/1.75 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  padding:clamp(10px,2vw,28px);
-}
-body:before,body:after{
-  content:"";position:fixed;inset:auto;pointer-events:none;z-index:0;border-radius:999px;filter:blur(50px);opacity:.4;
-}
-body:before{width:220px;height:220px;left:-40px;top:40px;background:rgba(247,154,255,.18)}
-body:after{width:260px;height:260px;right:-70px;top:20vh;background:rgba(135,236,255,.12)}
-button,a,summary{-webkit-tap-highlight-color:transparent}
-button{font:inherit;cursor:pointer}
-a{color:var(--accent2)}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
-.wrapper{position:relative;z-index:1;max-width:1280px;margin:auto;display:grid;gap:22px}
-.brand-header-card,.about-standalone-card,.tab-panel,.portfolio-section,.menu{
-  background:var(--panel);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  border:1px solid var(--line);
-  border-radius:28px;
-  padding:clamp(18px,3vw,36px);
-  min-width:0;
-  box-shadow:var(--shadow);
-}
-.brand-header-card{
-  position:relative;overflow:hidden;display:flex;align-items:center;gap:28px;min-height:270px;
-  background:
-    linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),
-    linear-gradient(135deg,#241838 0%,#171324 48%,#291b3d 100%);
-  border:1px solid var(--line-strong);
-}
-.brand-header-card:before{
-  content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(circle at 18% 20%, rgba(255,165,228,.18) 0, transparent 24%),
-    radial-gradient(circle at 84% 22%, rgba(139,245,255,.16) 0, transparent 24%),
-    repeating-linear-gradient(90deg, transparent 0 30px, rgba(255,255,255,.045) 30px 31px);
-  pointer-events:none;
-}
-.brand-header-card:after{
-  content:"";position:absolute;right:-40px;bottom:-40px;width:240px;height:240px;border-radius:50%;
-  background:radial-gradient(circle, rgba(255,173,244,.22) 0%, rgba(255,173,244,.03) 55%, transparent 65%);
-  pointer-events:none;
-}
-.brand-info,.brand-logo-img{position:relative;z-index:1}
-.brand-logo-img{
-  width:106px;height:106px;object-fit:contain;border-radius:22px;padding:10px;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 34px rgba(0,0,0,.24)
-}
-.eyebrow{font-size:11px;font-weight:900;letter-spacing:3px;color:var(--accent2);text-transform:uppercase}
-.brand-title{font-size:clamp(38px,7vw,76px);font-weight:900;line-height:1.02;letter-spacing:-.07em;margin:8px 0;text-shadow:0 0 24px rgba(255,178,242,.16)}
-.brand-subtitle{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:800;font-size:clamp(13px,2vw,18px);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
-.brand-desc{color:var(--muted);margin-top:16px;word-break:keep-all;max-width:760px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.hero-actions button,.copy-btn,.estimate button{
-  border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--txt);border-radius:999px;padding:11px 18px;font-weight:800;
-  box-shadow:0 8px 24px rgba(0,0,0,.14);transition:.2s ease;
-}
-.hero-actions button:hover,.copy-btn:hover,.estimate button:hover,.tab-btn:hover,.sub-tab-btn:hover,.quick-jump-btn:hover{transform:translateY(-1px)}
-.hero-actions button:first-child,.copy-btn{
-  background:linear-gradient(90deg, var(--accent) 0%, #f6c8ff 45%, var(--accent2) 100%);
-  color:#251b36;border-color:transparent;
-}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{
-  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
-  border:1px solid var(--line);border-radius:20px;padding:16px 18px;backdrop-filter:blur(14px)
-}
-.stat strong{display:block;font-size:28px;line-height:1.2;color:var(--txt)}
-.stat small{color:var(--muted)}
-h2{font-size:clamp(20px,3vw,28px);letter-spacing:-.03em;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line);position:relative}
-h2:after{content:"";position:absolute;left:0;bottom:-1px;width:88px;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px}
-h3{margin:26px 0 8px;font-size:18px}
-p{margin:8px 0;color:var(--muted);word-break:keep-all}
-ul{padding-left:21px;color:var(--muted)}
-li{margin:7px 0}
-strong{color:var(--txt)}
-.info-box,.form-box,.equipment-card,details,.estimate{
-  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
-  border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px;overflow-wrap:anywhere
-}
-.form-box{border-left:3px solid var(--accent)}
-.container{display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:start}
-.menu-wrapper{position:sticky;top:12px;min-width:0}
-.menu{padding:12px;background:rgba(23,18,37,.82)}
-.menu-header{font-weight:900;letter-spacing:2px;font-size:11px;color:var(--muted);padding:10px}
-.menu-inner{display:grid;gap:7px}
-.tab-btn,.sub-tab-btn,.quick-jump-btn{
-  background:rgba(255,255,255,.03);border:1px solid transparent;color:var(--muted);padding:11px 13px;border-radius:14px;
-  font-weight:800;text-align:left;white-space:nowrap;transition:.2s ease
-}
-.tab-btn:hover,.sub-tab-btn:hover,.quick-jump-btn:hover{background:rgba(255,255,255,.08);color:var(--txt)}
-.tab-btn.active,.sub-tab-btn.active{
-  background:linear-gradient(90deg, rgba(255,176,244,.18), rgba(153,246,255,.12));
-  border-color:var(--line-strong);color:#fff;box-shadow:0 10px 30px rgba(255,178,242,.08)
-}
-.scroll-link-btn{color:var(--accent2);border-color:var(--line)}
-.tab-panel,.sub-tab-content{display:none}
-.tab-panel.active,.sub-tab-content.active{display:block}
-.scroll-hint{display:none}
-.equipment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
-.equipment-card-title{font-weight:900;color:var(--accent2)}
-details{margin-bottom:16px}
-summary{cursor:pointer;font-weight:800}
-summary::marker{color:var(--accent)}
-.type-desc{margin-top:13px;color:var(--muted)}
-.badge{display:inline-block;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--soft);color:var(--accent);margin-right:5px}
-.badge-premium{background:#4e3148;color:#ffd3e8}
-.badge-standard{background:#27404f;color:#b9f4ff}
-.badge-lite{background:#3b3050;color:#e2c7ff}
-.sub-tab-nav,.quick-jump-nav{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:thin}
-.sub-tab-nav{border-bottom:1px solid var(--line);margin-bottom:20px}
-.quick-jump-nav{background:rgba(255,255,255,.04);padding:10px 12px;border-radius:16px;border:1px solid var(--line)}
-.quick-jump-label{align-self:center;color:var(--muted);white-space:nowrap;font-size:13px;font-weight:800}
-.quick-jump-btn{border-color:var(--line);padding:7px 13px;background:rgba(255,255,255,.04)}
-.section-divider{font-weight:900;color:var(--accent);margin:28px 0 14px;padding-left:12px;border-left:3px solid var(--accent);scroll-margin-top:20px}
-.video-grid,.sns-grid,.shorts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.shorts-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
-.video-item,.shorts-item,.sns-card{
-  min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));display:flex;flex-direction:column;
-  box-shadow:0 10px 26px rgba(0,0,0,.18);transition:.22s ease;
-}
-.video-item:hover,.shorts-item:hover,.sns-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
-.media{position:relative;aspect-ratio:16/9;background:#100f18;overflow:hidden}
-.shorts-item .media{aspect-ratio:9/16}
-.media:after{content:"";position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.38));pointer-events:none}
-.media button{display:block;width:100%;height:100%;border:0;background:#11121a;padding:0;position:relative;color:white}
-.media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.02)}
-.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:50px;height:50px;display:grid;place-items:center;background:rgba(25,16,40,.85);border:1px solid rgba(255,255,255,.38);font-size:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.media iframe{width:100%;height:100%;border:0;display:block}
-.video-info{padding:12px 13px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-top:auto;min-height:58px}
-.work-name{display:none!important}
-.work-tag{font-size:11px;color:#fff;background:linear-gradient(90deg,rgba(241,171,255,.26),rgba(153,246,255,.18));padding:5px 9px;border-radius:999px;overflow-wrap:anywhere;border:1px solid rgba(255,255,255,.1);font-weight:800;letter-spacing:.2px}
-.source-link{display:none!important}
-.sns-card{padding:12px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.03))}
-.sns-card blockquote{margin:0!important;overflow-wrap:anywhere}
-.sns-card iframe,.sns-card .twitter-tweet-rendered{max-width:100%!important;min-width:0!important}
-.placeholder{min-height:130px;display:grid;place-items:center;border-style:dashed;color:var(--muted)}
-.placeholder-content{text-align:center;padding:12px}.placeholder-text{font-size:12px;letter-spacing:2px;font-weight:900}.placeholder-subtext{font-size:12px}
-.tools-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.tools-row input,.estimate input,.estimate select{
-  min-width:0;background:rgba(8,8,12,.45);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit
-}
-.tools-row input{flex:1;min-width:150px}
-.result-count{color:var(--muted);font-size:12px}
-.estimate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.estimate label{display:grid;gap:5px;color:var(--muted);font-size:13px}.estimate output{display:block;font-size:24px;color:var(--accent2);font-weight:900;margin-top:12px}
-.footer{padding:18px 0;text-align:center;color:var(--muted);font-size:12px;letter-spacing:1px}
-[hidden]{display:none!important}
-.tab-panel p[style],.form-box+ p{color:var(--accent)!important}
-.eq-bars{display:none}
-@media(max-width:850px){
-  .container{grid-template-columns:1fr}
-  .menu-wrapper{position:static}
-  .menu-inner{display:flex;overflow-x:auto}
-  .menu-header{display:none}
-  .video-grid,.sns-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .shorts-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:480px){
-  .brand-header-card{align-items:flex-start;flex-direction:column;gap:14px;min-height:auto}
-  .brand-logo-img{width:72px;height:72px}
-  .stats{gap:8px}
-  .stat{padding:12px}
-  .stat strong{font-size:21px}
-  .stat small{font-size:10px}
-  .video-grid,.sns-grid{grid-template-columns:1fr}
-  .shorts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .estimate-grid{grid-template-columns:1fr}
-  .wrapper{gap:14px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-/* Utaite / doujin music editorial theme */
-:root{color-scheme:light;--bg:#f5f7f6;--panel:#fffefa;--txt:#233d42;--muted:#57696c;--accent:#287b80;--accent2:#366b75;--line:#dce7e6;--line-strong:#a7cccb;--soft:#e8f4f1;--shadow:0 8px 30px #345c650d}
-body{background:radial-gradient(ellipse at 0 0,#f9e5d8 0,transparent 40%),radial-gradient(ellipse at 100% 10%,#dceff1 0,transparent 38%),#f7f9f7;padding:clamp(8px,2vw,24px)}
-body:before,body:after{display:none}.wrapper{max-width:1160px;gap:20px}
-.brand-header-card,.about-standalone-card,.tab-panel,.portfolio-section,.menu{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);backdrop-filter:none}
-.brand-header-card{min-height:310px;display:flex;isolation:isolate;align-items:center;padding:clamp(24px,5vw,58px);background:linear-gradient(120deg,#fffdf9 0%,#fff2e6 56%,#dbeef0 100%);border:1px solid #d6e5e4}
-.brand-header-card:before{background:radial-gradient(#438d922e 1px,transparent 1px);background-size:15px 15px;mask-image:linear-gradient(90deg,transparent 45%,black);z-index:-1}
-.brand-header-card:after{display:none}.brand-info{flex:1;min-width:0}.brand-logo-img{width:84px;height:84px;border-radius:50%;background:white;box-shadow:0 4px 20px #345c651a;border:1px solid #dce7e6;padding:6px}
-.brand-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(40px,7vw,74px);font-weight:400;letter-spacing:-.055em;color:#254a54;text-shadow:none;line-height:1.15}
-.eyebrow{font-size:10px;letter-spacing:2.5px;color:#5a8288}.brand-subtitle{display:block;padding:0;border:0;background:none;font-size:14px;color:#376b72;letter-spacing:.03em}.brand-desc{font-size:14px;max-width:590px}
-.hero-art{width:clamp(130px,24vw,255px);flex:none;align-self:center;color:#a98ac6}.hero-art svg{display:block;width:100%;height:auto}.hero-jp{font-size:12px;letter-spacing:.18em;color:#52777e;margin:6px 0 14px}.hero-actions button,.copy-btn,.estimate button{background:white;color:#385c64;border:1px solid #cbdedd;box-shadow:none;border-radius:8px;padding:10px 17px}.hero-actions button:first-child,.copy-btn{background:#287b80;color:white;border-color:#287b80}
-.stats{gap:10px}.stat{background:#fffefa;border:1px solid #dce7e6;border-radius:12px;padding:14px 18px;backdrop-filter:none}.stat strong{font-family:Georgia,serif;color:#287b80;font-weight:400;font-size:29px}
-h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{width:54px;background:#78b6bb}.section-kicker{display:block;font-size:10px;letter-spacing:2px;color:#5a8288;margin-bottom:6px}
-.info-box,.form-box,.equipment-card,details,.estimate{background:#f3f8f6;border:1px solid #dce8e5;border-radius:12px}.form-box{border-left:3px solid #80b7b6}.menu{background:#fffefa;padding:12px}.menu-header{color:#5b8588}.tab-btn,.sub-tab-btn,.quick-jump-btn{background:#f3f8f6;color:#536b70;border-radius:8px;font-weight:700}.tab-btn:hover,.sub-tab-btn:hover,.quick-jump-btn:hover{background:#e1f0ed;color:#285b63}.tab-btn.active,.sub-tab-btn.active{background:#287b80;color:#fff;border-color:#287b80;box-shadow:none}.scroll-link-btn{color:#287b80;border-color:#cbdedd}.quick-jump-nav{background:#f2f8f6;border-radius:10px}.quick-jump-btn{background:white}.section-divider{color:#36767d;border-left:0;padding:0;display:flex;align-items:center;gap:12px;letter-spacing:.05em}.section-divider:after{content:'';height:1px;background:#dce7e6;flex:1}
-.video-item,.shorts-item,.sns-card{border-radius:10px;background:#fff;border:1px solid #dce7e6;box-shadow:0 4px 14px #5d45740c}.video-item:hover,.shorts-item:hover,.sns-card:hover{border-color:#a7cccb;box-shadow:0 8px 24px #5d45741a}.media:after{display:none}.media img{filter:none}.play{width:44px;height:44px;background:#fffef2e8;color:#287b80;border:1px solid #fff;box-shadow:0 4px 18px #30204044}.video-info{min-height:0;padding:10px 11px;gap:4px}.work-tag{background:#e8f4f1;color:#286d75;border:1px solid #d5e9e4;border-radius:4px;font-size:11px;font-weight:700}.sns-card{background:#fff}.placeholder{background:#f5f8f6}.tools-row input,.estimate input,.estimate select{background:white;color:#233d42;border:1px solid #d1e2df;border-radius:8px}.badge-premium{background:#f7e1ec;color:#9b476d}.badge-standard{background:#e3edf9;color:#45658d}.badge-lite{background:#eee4fa;color:#77549d}.footer{color:#648084}.tab-panel p[style],.form-box+ p{color:#287b80!important}
-@media(max-width:850px){.hero-art{width:145px}.brand-header-card{min-height:230px;gap:18px}.brand-logo-img{width:64px;height:64px}}
-@media(max-width:600px){.hero-art{position:absolute;right:10px;top:14px;width:100px;opacity:.45;z-index:-1}.brand-header-card{align-items:flex-start;flex-direction:column;min-height:0;gap:12px}.brand-info{width:100%}.brand-title{font-size:45px}.brand-subtitle{font-size:12px}.hero-jp{font-size:10px}.stats .stat{padding:10px}.stat strong{font-size:23px}.sub-tab-nav{gap:5px}.sub-tab-btn{font-size:12px}.video-info{padding:8px}.work-tag{font-size:10px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-.video-info{flex-direction:row;align-items:center;justify-content:space-between}.external-icon{font-size:16px;text-decoration:none;color:#287b80;padding:0 4px;flex:none}.external-icon:hover{color:#233d42}
-.schedule-card{background:#fffefa;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,32px);box-shadow:var(--shadow);min-width:0}.schedule-jp{font-size:.55em;color:var(--muted);font-weight:400;margin-left:8px}.schedule-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.schedule-summary>div{padding:14px;background:#edf6f3;border:1px solid #dce8e5;border-radius:10px}.schedule-summary small,.schedule-summary strong{display:block}.schedule-summary small{color:var(--muted)}.schedule-summary strong{color:var(--accent);font-size:15px}.calendar-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}.calendar-head strong{flex:1;text-align:center;font-size:18px}.calendar-head button{border:1px solid var(--line);border-radius:7px;background:white;color:var(--accent);padding:6px 12px;font-weight:700}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calendar-grid .weekday{text-align:center;font-size:12px;color:var(--muted);padding:4px}.calendar-day{min-height:54px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--txt);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 0;font-size:13px;gap:2px}.calendar-day small{font-size:10px;white-space:nowrap;color:inherit}.calendar-day.today{border:2px solid var(--accent)}.calendar-day.selected{outline:2px solid var(--accent);outline-offset:1px}.calendar-day.open{background:#e4f4ed;color:#28654b}.calendar-day.busy{background:#fff0d7;color:#865815}.calendar-day.full{background:#fce7e5;color:#a14a45}.calendar-day.unknown{background:#f5f6f5;color:#677472}.calendar-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--muted)}.calendar-legend span{display:flex;align-items:center;gap:5px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#aab6b4}.dot.open{background:#50a881}.dot.busy{background:#d8aa53}.dot.full{background:#d17a74}.schedule-foot{font-size:12px}.media iframe{width:100%;height:100%;display:block;border:0}.local-video-note{font-size:12px;color:#8a5a25;background:#fff2df;border-radius:8px;padding:12px;margin-bottom:12px}@media(max-width:480px){.calendar-day{min-height:45px}.calendar-day small{font-size:9px}.calendar-grid{gap:3px}.schedule-summary>div{padding:9px}.schedule-summary strong{font-size:13px}.calendar-head button{padding:5px 8px}}
-.calendar-day.off{background:#e6e9ed;color:#52606d}.dot.off{background:#8593a2}
-.calendar-day{min-width:0;min-height:88px;align-items:stretch;justify-content:flex-start;text-align:left;padding:7px;gap:4px;overflow:hidden}
-.calendar-day>span{font-weight:800}.calendar-day small{white-space:normal;overflow-wrap:anywhere;line-height:1.45;text-align:left}.calendar-day .event-title{display:block;background:#ffffffa6;border-radius:4px;padding:3px 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.calendar-day .event-more{font-weight:700}.calendar-day .empty-day{color:inherit;opacity:.7}.calendar-detail-list{padding-left:20px;margin:6px 0 12px;overflow-wrap:anywhere}.calendar-detail-list li{margin:4px 0}#calendar-detail{overflow-wrap:anywhere}@media(max-width:600px){.calendar-day{min-height:76px;padding:4px 3px;gap:3px}.calendar-day small{font-size:10px}.calendar-day .event-title{padding:2px;-webkit-line-clamp:2}}
-
-/* Floating navigation — responsive, inside the embedded page */
-#schedule-status{color:#267750;font-weight:800;display:flex;align-items:center;gap:7px}
-#schedule-status::before{content:"";width:8px;height:8px;border-radius:50%;background:#4ba47a;box-shadow:0 0 0 3px #4ba47a20;flex:none}
-
-.page-shell{max-width:1350px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 154px;gap:18px;align-items:start}
-.page-shell>.wrapper{width:100%;min-width:0;margin:0;max-width:none}
-.side-nav{position:sticky;top:clamp(12px,8vh,80px);align-self:start;z-index:20;display:flex;flex-direction:column;gap:5px;padding:12px;background:#fffefa;border:1px solid #9bbdbd;border-radius:18px;box-shadow:4px 5px 0 #d0e4df;color:#254a54;max-height:calc(92vh - 12px);overflow:auto}
-.side-heading{padding:5px 4px 10px;border-bottom:1px solid #dce8e6;margin-bottom:4px;line-height:1.35}.side-heading span{font-size:16px;font-weight:900;letter-spacing:-.04em}.side-heading small{display:block;font-size:9px;letter-spacing:2px;color:#648084;margin-top:4px}
-.side-nav button{display:flex;align-items:center;gap:8px;text-align:left;padding:9px 7px;font-size:12px;font-weight:800;color:#42636b;border:1px solid transparent;border-radius:8px;background:transparent;white-space:nowrap;line-height:1.3;cursor:pointer}.side-nav button svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.side-nav button:hover,.side-nav button[aria-current="location"]{background:#e1efeb;color:#17666c;border-color:#c4ded7}.side-nav button[data-nav="top"]{border-top:1px solid #dce8e6;border-radius:8px}.side-progress{padding:8px 5px;margin-top:5px;border-top:1px solid #dce8e6}.side-progress>div:first-child{display:flex;justify-content:space-between;gap:5px;font-size:10px;color:#648084;font-weight:700}.side-track{height:5px;background:#e4eeeb;border-radius:999px;overflow:hidden;margin-top:7px}#page-progress-fill{height:100%;width:0;background:#287b80;border-radius:999px}
-@media(max-width:900px){.page-shell{grid-template-columns:minmax(0,1fr) 118px;gap:10px}.side-nav{padding:8px}.side-heading span{font-size:13px}.side-nav button{font-size:11px;gap:4px;padding:8px 4px}}
-@media(max-width:620px){.page-shell{grid-template-columns:minmax(0,1fr) 40px;gap:6px}.side-nav{top:8px;padding:4px;gap:4px;border-radius:12px;box-shadow:none}.side-heading{display:none}.side-nav button{padding:7px 3px;justify-content:center;min-height:32px}.side-nav button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.side-progress{padding:4px 0}.side-progress>div:first-child{justify-content:center}.side-progress>div:first-child span:first-child{display:none}.calendar-grid{gap:2px}.calendar-day{padding:3px 2px}.calendar-day small{font-size:9px}.schedule-jp{display:none}}
-@media(prefers-reduced-motion:reduce){.side-nav button{transition:none}}
-
-/* External Artmug navigation: keep full content width. */
-.page-shell{display:block;max-width:1280px}.page-shell>.wrapper{width:100%;max-width:none}.calendar-grid{min-width:0}
-
-/* Equipment list — scoped to this panel only */
-#equipment .hr-eq-heading{margin:30px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
-#equipment .hr-eq-heading span,#equipment .hr-eq-kicker{font-size:10px;letter-spacing:1.4px;font-weight:800;color:var(--accent);text-transform:uppercase}
-#equipment .hr-eq-heading h3{margin:4px 0 0;font-size:20px}
-#equipment .hr-eq-grid,#equipment .hr-plugin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-#equipment .hr-eq-card{margin:0;min-width:0;padding:17px;overflow-wrap:anywhere}
-#equipment .hr-eq-card .equipment-card-title{margin:5px 0 10px;font-size:16px}
-#equipment .hr-eq-card ul{margin:0;padding-left:18px;font-size:14px}
-#equipment .hr-plugin-group{margin:14px 0;padding:15px;min-width:0}
-#equipment .hr-plugin-group summary{cursor:pointer;font-weight:800;overflow-wrap:anywhere}
-#equipment .hr-plugin-group summary small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:3px}
-#equipment .hr-plugin-grid{margin-top:15px}
-#equipment .hr-plugin-card{display:flex;flex-direction:column;gap:5px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px;min-width:0;overflow-wrap:anywhere}
-#equipment .hr-plugin-card strong{font-size:14px;color:var(--accent)}
-#equipment .hr-plugin-card span{font-size:13px;color:var(--muted);line-height:1.65}
-@media(max-width:560px){#equipment .hr-eq-grid,#equipment .hr-plugin-grid{grid-template-columns:1fr}#equipment .hr-plugin-group{padding:10px}#equipment .hr-eq-card{padding:14px}}
-</style>
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <div class="page-shell"><div class="wrapper">
@@ -359,15 +100,15 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <!-- Premium 예시 영상 3개 -->
 <div class="video-grid" style="margin-top: 14px; margin-bottom: 28px;">
 <div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/blEmA-0HnC4" title="YouTube 작업 샘플"></iframe></div>
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/blEmA-0HnC4" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/blEmA-0HnC4/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Premium Sample 01</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=blEmA-0HnC4" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/vqYD50L4fXo" title="YouTube 작업 샘플"></iframe></div>
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/vqYD50L4fXo" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/vqYD50L4fXo/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Premium Sample 02</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=vqYD50L4fXo" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/VSWv_l3lMY8" title="YouTube 작업 샘플"></iframe></div>
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/VSWv_l3lMY8" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/VSWv_l3lMY8/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Premium Sample 03</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=VSWv_l3lMY8" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 </div>
@@ -387,15 +128,15 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <!-- Standard 예시 영상 3개 -->
 <div class="video-grid" style="margin-top: 14px; margin-bottom: 28px;">
 <div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/gxQaAxLDk3c" title="YouTube 작업 샘플"></iframe></div>
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/gxQaAxLDk3c" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/gxQaAxLDk3c/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Standard Sample 01</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=gxQaAxLDk3c" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Cebmc2rVvBo" title="YouTube 작업 샘플"></iframe></div>
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/Cebmc2rVvBo" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/Cebmc2rVvBo/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Standard Sample 02</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=Cebmc2rVvBo" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/yLfPaoGvKns" title="YouTube 작업 샘플"></iframe></div>
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/yLfPaoGvKns" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/yLfPaoGvKns/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Standard Sample 03</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=yLfPaoGvKns" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 </div>
@@ -415,7 +156,7 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <!-- Lite 예시 영상 1개 + 준비중 2개 -->
 <div class="video-grid" style="margin-top: 14px;">
 <div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/-VPYWgE49tw" title="YouTube 작업 샘플"></iframe></div>
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/-VPYWgE49tw" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/-VPYWgE49tw/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Lite Sample 01</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=-VPYWgE49tw" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <div class="sns-card placeholder" style="min-height: auto; height: 100%;">
@@ -527,7 +268,7 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <button class="sub-tab-btn" onclick="openSubTab('tab-shorts', this)"> Shorts &amp; Clip</button>
 <button class="sub-tab-btn" onclick="openSubTab('tab-multitrack', this)"> Multi-Track Work</button>
 <button class="sub-tab-btn" onclick="openSubTab('tab-livetrack', this)"> Live Track Work</button>
-</div><div class="tools-row"><input aria-label="포트폴리오 검색" id="portfolio-search" placeholder="현재 카테고리 내 작업 유형 검색" type="search"/><span aria-live="polite" class="result-count" id="result-count"></span></div>
+</div><div class="tools-row"><input aria-label="포트폴리오 검색" id="portfolio-search" placeholder="현재 카테고리 내 곡명 / 아티스트 / 작업 유형 검색" type="search"/><span aria-live="polite" class="result-count" id="result-count"></span></div>
 <!-- ================================================================= -->
 <!-- 1. MR Track Work (Solo, Duet, Group) -->
 <!-- ================================================================= -->
@@ -543,198 +284,198 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <div class="section-divider" id="section-solo"> Solo</div>
 <div class="video-grid">
 <!-- [Solo 01] 헤라헤라 - 데몬로드 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/NRhVSaM5lZc" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="헤라헤라 - 데몬로드">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/NRhVSaM5lZc" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/NRhVSaM5lZc/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=NRhVSaM5lZc" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 02] ofStar _Hot Limit -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/6UgBpSv9QqM" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="ofStar _Hot Limit">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/6UgBpSv9QqM" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/6UgBpSv9QqM/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=6UgBpSv9QqM" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 03] 욤욤 - 카마도 네즈코의 노래 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/RBfeEXZKX68" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="욤욤 - 카마도 네즈코의 노래">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/RBfeEXZKX68" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/RBfeEXZKX68/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=RBfeEXZKX68" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 04] 들켯어 - 또랑이 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/-nvnm6U6HBE" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="들켯어 - 또랑이">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/-nvnm6U6HBE" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/-nvnm6U6HBE/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=-nvnm6U6HBE" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 05] 도손 - 지금부터 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/OlxrTardYqo" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="도손 - 지금부터">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/OlxrTardYqo" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/OlxrTardYqo/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=OlxrTardYqo" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 06] 비비디바 - 유스  -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/cTVuBsYovRA" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="비비디바 - 유스">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/cTVuBsYovRA" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/cTVuBsYovRA/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + 인공화음 + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=cTVuBsYovRA" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 07] sonoto - g4L  -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/SW9QnUWWQKw" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="sonoto - g4L">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/SW9QnUWWQKw" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/SW9QnUWWQKw/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=SW9QnUWWQKw" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 08] 욤욤 - POP IN 2 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/OosZeIGF4_w" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="욤욤 - POP IN 2">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/OosZeIGF4_w" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/OosZeIGF4_w/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=OosZeIGF4_w" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 09] 반햐다 - 고양이 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/ggeZMQIl6Vo" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="반햐다 - 고양이">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/ggeZMQIl6Vo" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/ggeZMQIl6Vo/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=ggeZMQIl6Vo" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 10] Boro - Awake -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/NlxxsFSiGu0" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="Boro - Awake">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/NlxxsFSiGu0" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/NlxxsFSiGu0/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=NlxxsFSiGu0" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 11] 욤욤 - 유령도쿄 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/nIDKgfIl7uE" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="욤욤 - 유령도쿄">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/nIDKgfIl7uE" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/nIDKgfIl7uE/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=nIDKgfIl7uE" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 12] 여은 - 진흙속에 피다 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/gW4jPTIlaDI" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="여은 - 진흙속에 피다">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/gW4jPTIlaDI" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/gW4jPTIlaDI/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=gW4jPTIlaDI" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 13] ofStar - 아침을 마시다 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/s1Jm8b8fKgk" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="ofStar - 아침을 마시다">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/s1Jm8b8fKgk" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/s1Jm8b8fKgk/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=s1Jm8b8fKgk" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 14] 한겨울 - 공주열차 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/tn2oqAkFpjU" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="한겨울 - 공주열차">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/tn2oqAkFpjU" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/tn2oqAkFpjU/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=tn2oqAkFpjU" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 15] Sonoto -침식 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/a15ODH6sSaw" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="Sonoto -침식">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/a15ODH6sSaw" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/a15ODH6sSaw/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=a15ODH6sSaw" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 16] 헤라헤라 - 비한앵 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/YtO2m8W0iLE" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="헤라헤라 - 비한앵">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/YtO2m8W0iLE" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/YtO2m8W0iLE/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=YtO2m8W0iLE" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 17] ofStar - Hide and Seek -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/AMGWruSQcrE" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="ofStar - Hide and Seek">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/AMGWruSQcrE" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/AMGWruSQcrE/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=AMGWruSQcrE" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 18] Boro - 그당행 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/19WPBI_X-uk" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="Boro - 그당행">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/19WPBI_X-uk" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/19WPBI_X-uk/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=19WPBI_X-uk" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 19] 타나베 하루 - 망심 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/F_YdazVYTlk" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="타나베 하루 - 망심">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/F_YdazVYTlk" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/F_YdazVYTlk/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=F_YdazVYTlk" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 20]eulb - Love it -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/aqKW-8gRr-k" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="eulb - Love it">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/aqKW-8gRr-k" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/aqKW-8gRr-k/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=aqKW-8gRr-k" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 21] boro - 마지카 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/v4_QV87j478" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="boro - 마지카">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/v4_QV87j478" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/v4_QV87j478/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=v4_QV87j478" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 22] 달다너구리 - Fuel -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/4M9ah0m3WQE" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="달다너구리 - Fuel">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/4M9ah0m3WQE" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/4M9ah0m3WQE/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=4M9ah0m3WQE" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 23] Enryu - 당사자 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/E1pCZOGREEI" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="Enryu - 당사자">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/E1pCZOGREEI" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/E1pCZOGREEI/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=E1pCZOGREEI" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 24] 헤라헤라 - Iris Out -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Vifg1ZwH_KQ" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="헤라헤라 - Iris Out">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/Vifg1ZwH_KQ" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/Vifg1ZwH_KQ/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=Vifg1ZwH_KQ" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 25] 초연 - 괴피숲 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/S9TzDlTUfkg" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="초연 - 괴피숲">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/S9TzDlTUfkg" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/S9TzDlTUfkg/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=S9TzDlTUfkg" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 26] 달다너구리 - 조화 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Elv8XYyvegg" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="달다너구리 - 조화">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/Elv8XYyvegg" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/Elv8XYyvegg/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=Elv8XYyvegg" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 27] 이상 - 로원호  -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/t3JReoWheTk" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="이상 - 로원호">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/t3JReoWheTk" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/t3JReoWheTk/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=t3JReoWheTk" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 28] 달의하루-프시   -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Gs0EHbt873k" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="달의하루-프시">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/Gs0EHbt873k" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/Gs0EHbt873k/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=Gs0EHbt873k" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 29] 하토하토- 프시 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/9ffuan83EWM" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="하토하토- 프시">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/9ffuan83EWM" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/9ffuan83EWM/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=9ffuan83EWM" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 30] 사랑의말 - 아이미 | Edit + Mix + Master -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/XPcWIDJjEMQ" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="사랑의말 - 아이미 | Edit + Mix + Master">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/XPcWIDJjEMQ" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/XPcWIDJjEMQ/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=XPcWIDJjEMQ" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 31] Sonoto - 짐승의 블루스 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/IgG1bL3_Vgw" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="Sonoto - 짐승의 블루스">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/IgG1bL3_Vgw" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/IgG1bL3_Vgw/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=IgG1bL3_Vgw" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 32] 이상 - 격창 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/JxFIIDvXSxQ" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="이상 - 격창">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/JxFIIDvXSxQ" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/JxFIIDvXSxQ/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=JxFIIDvXSxQ" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 33] ofStar - about me -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/9JUCPnFQhnE" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="ofStar - about me">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/9JUCPnFQhnE" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/9JUCPnFQhnE/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=9JUCPnFQhnE" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 34] Sonoto - 죄와 벌 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/-jSPqhvL530" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="Sonoto - 죄와 벌">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/-jSPqhvL530" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/-jSPqhvL530/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=-jSPqhvL530" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 35] 헤라헤라 - 무지개 하늘 걸어 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/5WP9DWeZzTU" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="헤라헤라 - 무지개 하늘 걸어">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/5WP9DWeZzTU" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/5WP9DWeZzTU/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=5WP9DWeZzTU" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 36] 프시 - fall in love -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/tpKpJj3zEoY" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="프시 - fall in love">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/tpKpJj3zEoY" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/tpKpJj3zEoY/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=tpKpJj3zEoY" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 37] 김구름 - 히비카세  -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/rx6EsqKiLH8" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="김구름 - 히비카세">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/rx6EsqKiLH8" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/rx6EsqKiLH8/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + 인공화음 + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=rx6EsqKiLH8" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 38] 루페 - 아이보리 |  -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/wK5F2mLZKOE" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="루페 - 아이보리 |">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/wK5F2mLZKOE" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/wK5F2mLZKOE/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=wK5F2mLZKOE" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Solo 39] 초연 - 그저 네게 맑아라 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/dfFZbD1tnJ4" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="초연 - 그저 네게 맑아라">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/dfFZbD1tnJ4" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/dfFZbD1tnJ4/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=dfFZbD1tnJ4" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 </div>
@@ -742,33 +483,33 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <div class="section-divider" id="section-duet"> Duet</div>
 <div class="video-grid">
 <!-- [Duet 01] ofStar & 우엉 - 이치난 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/lWLtJiM82b8" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="ofStar &amp; 우엉 - 이치난">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/lWLtJiM82b8" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/lWLtJiM82b8/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=lWLtJiM82b8" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Duet 02] 욤욤 카리오 - 멜티랜드 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/_bZ20qW4pLI" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="욤욤 카리오 - 멜티랜드">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/_bZ20qW4pLI" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/_bZ20qW4pLI/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=_bZ20qW4pLI" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Duet 03] 곤오, 산호초 - 힛온샷 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/PgJLgyQeVa4" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="곤오, 산호초 - 힛온샷">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/PgJLgyQeVa4" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/PgJLgyQeVa4/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=PgJLgyQeVa4" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Duet 04] 욤욤,초연 - 팁시 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/04jz08YdOIM" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="욤욤,초연 - 팁시">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/04jz08YdOIM" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/04jz08YdOIM/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=04jz08YdOIM" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Duet 05] 여은 나노하 - 무한티켓 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/mfYCXYVLSBM" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="여은 나노하 - 무한티켓">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/mfYCXYVLSBM" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/mfYCXYVLSBM/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=mfYCXYVLSBM" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Duet 06] 이상 ofStar - 넌센스 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/rc5qgKEUxRM" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="이상 ofStar - 넌센스">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/rc5qgKEUxRM" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/rc5qgKEUxRM/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=rc5qgKEUxRM" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 </div>
@@ -776,33 +517,33 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <div class="section-divider" id="section-group"> Group</div>
 <div class="video-grid">
 <!-- [Group 01] 디피에스 - 앨인뉴 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/H1rmhyh5ois" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="디피에스 - 앨인뉴">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/H1rmhyh5ois" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/H1rmhyh5ois/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">(4인)Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=H1rmhyh5ois" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Group 02] 원오즈 - 지금부터 오래도록 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/cdpdanFRy7g" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="원오즈 - 지금부터 오래도록">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/cdpdanFRy7g" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/cdpdanFRy7g/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">(4인)Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=cdpdanFRy7g" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Group 03] 타나베하루 - 쌀숭이땅 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/RvhsYZwLjFc" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="타나베하루 - 쌀숭이땅">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/RvhsYZwLjFc" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/RvhsYZwLjFc/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">(3인)Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=RvhsYZwLjFc" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Group 04] 타나베하루 - 미메크 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/8yqcarVC82I" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="타나베하루 - 미메크">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/8yqcarVC82I" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/8yqcarVC82I/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">(3인)Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=8yqcarVC82I" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Group 05] 케이팝조음이 야르렁 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/qq79OlfEzeI" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="케이팝조음이 야르렁">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/qq79OlfEzeI" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/qq79OlfEzeI/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">(6인)Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=qq79OlfEzeI" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Group 06] 디피에스 페인터 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/NoKIkpBmDUU" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="디피에스 페인터">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/NoKIkpBmDUU" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/NoKIkpBmDUU/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">(21인)Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=NoKIkpBmDUU" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 </div>
@@ -813,33 +554,33 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <div class="sub-tab-content" id="tab-master">
 <div class="video-grid">
 <!-- [Master 01] 디피에스 - 슈가송과 비터스텝-->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/HVqbJdv2n0Y" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="디피에스 - 슈가송과 비터스텝">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/HVqbJdv2n0Y" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/HVqbJdv2n0Y/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=HVqbJdv2n0Y" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Master 02] 여은 メビウス / キライ-->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/UvWKn9bG1_A" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="여은 メビウス / キライ">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/UvWKn9bG1_A" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/UvWKn9bG1_A/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=UvWKn9bG1_A" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Master 03] 피타 - 생명에게 미움 받고 있어-->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Cf6MVbfQx6A" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="피타 - 생명에게 미움 받고 있어">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/Cf6MVbfQx6A" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/Cf6MVbfQx6A/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=Cf6MVbfQx6A" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Master 04] 【Team DPS】シンデレラ (Giga First Night Remix) -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/vXBubBbxTiE" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="【Team DPS】シンデレラ (Giga First Night Remix)">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/vXBubBbxTiE" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/vXBubBbxTiE/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=vXBubBbxTiE" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Master 05] GETCHA! / SWGR x KOMORI-->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/dcXo5Fe5cSc" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="GETCHA! / SWGR x KOMORI">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/dcXo5Fe5cSc" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/dcXo5Fe5cSc/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=dcXo5Fe5cSc" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Master 06] 피타 그당행 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/3nWK2mACD7g" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="피타 그당행">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/3nWK2mACD7g" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/3nWK2mACD7g/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=3nWK2mACD7g" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 </div>
@@ -852,53 +593,53 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <div class="section-divider"> YouTube Shorts</div>
 <div class="shorts-grid">
 <!-- [Shorts 01] Sonoto - 어떻게든 될것 같아 -->
-<div class="shorts-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/TXeiDRy6t9U" title="YouTube 작업 샘플"></iframe></div>
+<div class="shorts-item" data-search="Sonoto - 어떻게든 될것 같아">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/TXeiDRy6t9U" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/TXeiDRy6t9U/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=TXeiDRy6t9U" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Shorts 02] 욤욤 - 모니터링리메이크 -->
-<div class="shorts-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/lcD7SHuOu0I" title="YouTube 작업 샘플"></iframe></div>
+<div class="shorts-item" data-search="욤욤 - 모니터링리메이크">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/lcD7SHuOu0I" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/lcD7SHuOu0I/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=lcD7SHuOu0I" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Shorts 03] LMmJuwxYa3g | Edit + Mix + Master -->
-<div class="shorts-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/LMmJuwxYa3g" title="YouTube 작업 샘플"></iframe></div>
+<div class="shorts-item" data-search="LMmJuwxYa3g | Edit + Mix + Master">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/LMmJuwxYa3g" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/LMmJuwxYa3g/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=LMmJuwxYa3g" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Shorts 04] KiFbtRu9FRg | Mix + Master -->
-<div class="shorts-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/KiFbtRu9FRg" title="YouTube 작업 샘플"></iframe></div>
+<div class="shorts-item" data-search="KiFbtRu9FRg | Mix + Master">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/KiFbtRu9FRg" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/KiFbtRu9FRg/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=KiFbtRu9FRg" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Shorts 05] 4147JRp6l8U | Edit + Mix + Master -->
-<div class="shorts-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/4147JRp6l8U" title="YouTube 작업 샘플"></iframe></div>
+<div class="shorts-item" data-search="4147JRp6l8U | Edit + Mix + Master">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/4147JRp6l8U" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/4147JRp6l8U/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=4147JRp6l8U" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Shorts 06] M12S1PWQ_PM | Edit + Mix + Master -->
-<div class="shorts-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/M12S1PWQ_PM" title="YouTube 작업 샘플"></iframe></div>
+<div class="shorts-item" data-search="M12S1PWQ_PM | Edit + Mix + Master">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/M12S1PWQ_PM" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/M12S1PWQ_PM/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=M12S1PWQ_PM" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Shorts 07] qbunv1WmeUo | Mix + Master -->
-<div class="shorts-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/qbunv1WmeUo" title="YouTube 작업 샘플"></iframe></div>
+<div class="shorts-item" data-search="qbunv1WmeUo | Mix + Master">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/qbunv1WmeUo" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/qbunv1WmeUo/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=qbunv1WmeUo" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Shorts 08] lV-_DCEqGG4 | Edit + Mix + Master -->
-<div class="shorts-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/we5CPYq7oHU" title="YouTube 작업 샘플"></iframe></div>
+<div class="shorts-item" data-search="lV-_DCEqGG4 | Edit + Mix + Master">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/we5CPYq7oHU" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/we5CPYq7oHU/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=we5CPYq7oHU" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Shorts 09] 김구름 | Mix + Master -->
-<div class="shorts-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/vHr3jzxzj40" title="YouTube 작업 샘플"></iframe></div>
+<div class="shorts-item" data-search="김구름 | Mix + Master">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/vHr3jzxzj40" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/vHr3jzxzj40/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=vHr3jzxzj40" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Shorts 10] CEF8zuEwTT4 | Edit + Mix + Master -->
-<div class="shorts-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/CEF8zuEwTT4" title="YouTube 작업 샘플"></iframe></div>
+<div class="shorts-item" data-search="CEF8zuEwTT4 | Edit + Mix + Master">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/CEF8zuEwTT4" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/CEF8zuEwTT4/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=CEF8zuEwTT4" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 </div>
@@ -906,7 +647,7 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <div class="section-divider"> Twitter / X Clips(음질 열화시 X에서 시청하기로 들어주세요!)</div>
 <div class="sns-grid">
 <!-- [Twitter 01] 우엉(@Wooung_twt) - Hello, Worker | Vocal Edit + Mix -->
-<div class="sns-card">
+<div class="sns-card" data-search="우엉(@Wooung_twt) - Hello, Worker | Vocal Edit + Mix">
 <blockquote class="twitter-tweet" style="margin: 0; background: transparent;">
 <p dir="ltr" lang="ja">Hello, Worker - KEI feat.巡音ルカ / 歌ってみた<a href="https://x.com/hashtag/%E3%82%A8%E3%82%A4%E3%83%97%E3%83%AA%E3%83%AB%E3%83%95%E3%83%BC%E3%83%AB?src=hash&amp;ref_src=twsrc%5Etfw">#エイプリルフル</a> <a href="https://x.com/hashtag/cover?src=hash&amp;ref_src=twsrc%5Etfw">#cover</a> <a href="https://t.co/iaL9OmJEva">pic.twitter.com/iaL9OmJEva</a>
 </p>— 우엉 Wooung (@Wooung_twt) 
@@ -917,7 +658,7 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <a aria-label="X에서 원본 보기" class="external-icon" href="https://x.com/Wooung_twt/status/2039308311632429486?ref_src=twsrc%5Etfw" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="X에서 원본 보기">↗</a></div>
 </div>
 <!-- [Twitter 02] 콰(@kwad_ays) - マジか！ | Edit + Mix + Master -->
-<div class="sns-card">
+<div class="sns-card" data-search="콰(@kwad_ays) - マジか！ | Edit + Mix + Master">
 <blockquote class="twitter-tweet" style="margin: 0; background: transparent;">
 <p dir="ltr" lang="ja">マジか！- Azusagawa <br/><br/>죄송합니다 재업합ㄴ디다<br/>다시 관심을 주세요 ..... <a href="https://t.co/jv6xg9JNQR">pic.twitter.com/jv6xg9JNQR</a></p>— 콰 (@kwad_ays) <a href="https://x.com/kwad_ays/status/1972657278642716694?ref_src=twsrc%5Etfw">September 29, 2025</a>
 </blockquote>
@@ -941,33 +682,33 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <div class="sub-tab-content" id="tab-multitrack">
 <div class="video-grid">
 <!-- [Multi-Track 01] Snowa - 5월의 꽃 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/dipqyUvUGNo" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="Snowa - 5월의 꽃">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/dipqyUvUGNo" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/dipqyUvUGNo/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">(Album)Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=dipqyUvUGNo" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Multi-Track 02] 바사삭 - 아훔의 비트 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/3InPXYiMz6w" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="바사삭 - 아훔의 비트">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/3InPXYiMz6w" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/3InPXYiMz6w/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">(Cover)Edit + Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=3InPXYiMz6w" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Multi-Track 03] 스칼렛킴 - 바람에게 묻는다 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/01Ivq45ZHIw" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="스칼렛킴 - 바람에게 묻는다">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/01Ivq45ZHIw" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/01Ivq45ZHIw/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">(Album)Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=01Ivq45ZHIw" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Multi-Track 04] 겨울에 피는 꽃 - 종이거울 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/UlVb1wk2So4" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="겨울에 피는 꽃 - 종이거울">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/UlVb1wk2So4" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/UlVb1wk2So4/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">(Vocaro Album)Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=UlVb1wk2So4" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Multi-Track 05] 지현 - FFS -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Q3irTvOTTiE" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="지현 - FFS">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/Q3irTvOTTiE" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/Q3irTvOTTiE/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">(Album)Mix</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=Q3irTvOTTiE" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Multi-Track 06] 스칼렛 킴 - 그 봄 위에 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/p3M2fjLuMyQ" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="스칼렛 킴 - 그 봄 위에">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/p3M2fjLuMyQ" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/p3M2fjLuMyQ/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info"><span class="work-tag">(Album)Mix + Master</span><a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=p3M2fjLuMyQ" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 </div>
@@ -980,15 +721,15 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <div class="section-divider">Live Performance (YouTube)</div>
 <div class="video-grid" style="margin-bottom: 24px;">
 <!-- [Live YT 01] 우엉 - 괴수의 꽃 노래 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/fKGld8q6a6k" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="우엉 - 괴수의 꽃 노래">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/fKGld8q6a6k" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/fKGld8q6a6k/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info">
 <span class="work-tag">악천후 2 Live Edit + Mix + Mastering</span>
 <a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=fKGld8q6a6k" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
 </div>
 <!-- [Live YT 02] 부꼬 - 늘 -->
-<div class="video-item">
-<div class="media"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/Q8inAnwtuLs" title="YouTube 작업 샘플"></iframe></div>
+<div class="video-item" data-search="부꼬 - 늘">
+<div class="media"><button type="button" class="video-launch" data-video="https://www.youtube.com/embed/Q8inAnwtuLs" aria-label="YouTube 영상 재생"><img src="https://i.ytimg.com/vi/Q8inAnwtuLs/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="play" aria-hidden="true">▶</span></button></div>
 <div class="video-info">
 <span class="work-tag">OffLive Live Edit + Mix + Mastering</span>
 <a aria-label="YouTube에서 원본 보기" class="external-icon" href="https://www.youtube.com/watch?v=Q8inAnwtuLs" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="YouTube에서 원본 보기">↗</a></div>
@@ -1005,7 +746,7 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <div class="section-divider">Live Clips (Twitter / X)(음질 열화시 X에서 시청하기로 들어주세요!)</div>
 <div class="sns-grid">
 <!-- [Live Twitter 01] 이상(@PAPER_B0XxXxX) - 악천후 LIVE 3 (フクロウ) | Live Audio Editing -->
-<div class="sns-card">
+<div class="sns-card" data-search="이상(@PAPER_B0XxXxX) - 악천후 LIVE 3 (フクロウ) | Live Audio Editing">
 <blockquote class="twitter-tweet" style="margin: 0; background: transparent;">
 <p dir="ltr" lang="ja">악천후 LIVE 3<br/>2026. 02. 14~15<br/>フクロウ～フクロウが知らせる客가たと～ <a href="https://t.co/qrkGenGDOV">pic.twitter.com/qrkGenGDOV</a></p>— 이상 (@PAPER_B0XxXxX) <a href="https://x.com/PAPER_B0XxXxX/status/2036382726828568747?ref_src=twsrc%5Etfw">March 24, 2026</a>
 </blockquote>
@@ -1014,7 +755,7 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <a aria-label="X에서 원본 보기" class="external-icon" href="https://x.com/PAPER_B0XxXxX/status/2036382726828568747?ref_src=twsrc%5Etfw" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="X에서 원본 보기">↗</a></div>
 </div>
 <!-- [Live Twitter 02] ofStar(@ofStar_Sing) - 히로인 (악천후 3 Live ver.) | Live Audio Editing -->
-<div class="sns-card">
+<div class="sns-card" data-search="ofStar(@ofStar_Sing) - 히로인 (악천후 3 Live ver.) | Live Audio Editing">
 <blockquote class="twitter-tweet" style="margin: 0; background: transparent;">
 <p dir="ltr" lang="ja">ヒロイン(히로인) - 악천후 3 Live ver. <a href="https://t.co/l8PSUJEX4K">pic.twitter.com/l8PSUJEX4K</a></p>— ofStar / off LIVE 8.23 (@ofStar_Sing) <a href="https://x.com/ofStar_Sing/status/2040015477150552235?ref_src=twsrc%5Etfw">April 3, 2026</a>
 </blockquote>
@@ -1023,7 +764,7 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <a aria-label="X에서 원본 보기" class="external-icon" href="https://x.com/ofStar_Sing/status/2040015477150552235?ref_src=twsrc%5Etfw" referrerpolicy="strict-origin-when-cross-origin" rel="noopener" target="_blank" title="X에서 원본 보기">↗</a></div>
 </div>
 <!-- [Live Twitter 03] ofStar(@ofStar_Sing) - Fairytale, (악천후 3 Live ver.) | Live Audio Editing -->
-<div class="sns-card">
+<div class="sns-card" data-search="ofStar(@ofStar_Sing) - Fairytale, (악천후 3 Live ver.) | Live Audio Editing">
 <blockquote class="twitter-tweet" style="margin: 0; background: transparent;">
 <p dir="ltr" lang="ko">Fairytale, - 악천후 3 Live ver. <a href="https://t.co/qdK3nCKTdg">pic.twitter.com/qdK3nCKTdg</a></p>— ofStar / off LIVE 8.23 (@ofStar_Sing) <a href="https://x.com/ofStar_Sing/status/2058517191369388088?ref_src=twsrc%5Etfw">May 24, 2026</a>
 </blockquote>
@@ -1037,89 +778,6 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 <footer class="footer">HR SOUND · VOCAL EDITING / MIXING / MASTERING</footer></div></div>
 <!-- Twitter Widgets 스크립트 -->
 <script async="" charset="utf-8" src="https://platform.twitter.com/widgets.js"></script>
-<script>
-function scrollToElement(id){document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
-function stopVideos(root){root?.querySelectorAll('.media iframe').forEach(f=>{if(f.getAttribute('src')){let src=f.getAttribute('src');f.setAttribute('src',src);}});}
-function openTab(id,btn){document.querySelectorAll('.tab-panel').forEach(p=>{if(p.id!==id)stopVideos(p);p.classList.toggle('active',p.id===id);});document.querySelectorAll('.tab-btn:not(.scroll-link-btn)').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',b===btn);});}
-function goPrice(){openTab('price',document.querySelector('.tab-btn[onclick*="price"]'));scrollToElement('price');}
-function openSubTab(id,btn){document.querySelectorAll('.sub-tab-content').forEach(p=>{if(p.id!==id)stopVideos(p);p.classList.toggle('active',p.id===id);});document.querySelectorAll('.sub-tab-btn').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',b===btn);});document.getElementById('portfolio-search').value='';filterWorks();if(window.twttr?.widgets)window.twttr.widgets.load(document.getElementById(id));}
-function filterWorks(){let panel=document.querySelector('.sub-tab-content.active');let q=document.getElementById('portfolio-search').value.trim().toLowerCase();let n=0;panel.querySelectorAll('.video-item,.shorts-item,.sns-card').forEach(c=>{let placeholder=c.classList.contains('placeholder');let show=placeholder?!q:c.textContent.toLowerCase().includes(q);if(!show)stopVideos(c);c.hidden=!show;if(show&&!placeholder)n++;});document.getElementById('result-count').textContent=n+'개 작업물';}
-async function copyForm(btn){let text='1. 곡 제목 / 원곡 링크\n\n2. 업로드 예정 플랫폼 주소\n\n3. 보컬 에디팅 및 인공화음 여부\n\n4. 작업 방향 및 요청 사항 (선택 Type 기재)\n\n5. 빠른마감 여부';try{await navigator.clipboard.writeText(text);btn.textContent='복사 완료';setTimeout(()=>btn.textContent='문의 양식 복사',1800);}catch(e){let t=document.createElement('textarea');t.value=text;btn.after(t);t.select();btn.textContent='양식을 선택했습니다. 직접 복사해 주세요.';}}
-const rates={Premium:[65000,40000,85000,50000],Standard:[35000,25000,40000,25000],Lite:[25000,20000,15000,10000]};function estimate(){let r=rates[document.getElementById('est-type').value],s=document.getElementById('est-service').value,n=Math.max(1,Math.min(100,Math.floor(Number(document.getElementById('est-people').value)||1)))-1;let base=(s==='mix'?0:r[0]+n*r[1])+(s==='edit'?0:r[2]+n*r[3]);let harmony=Number(document.getElementById('est-harmony').value),rush=Number(document.getElementById('est-rush').value),total=Math.round((base+harmony)*rush);let fmt=v=>v.toLocaleString('ko-KR')+'원';document.getElementById('est-breakdown').textContent='기본 작업비 '+fmt(base)+' · 인공화음 '+fmt(harmony)+' · 빠른 마감 추가 '+fmt(total-base-harmony);document.getElementById('est-result').textContent=fmt(total);}document.querySelectorAll('.estimate select,.estimate input').forEach(e=>e.addEventListener('input',estimate));document.getElementById('portfolio-search').addEventListener('input',filterWorks);document.querySelectorAll('.tab-btn:not(.scroll-link-btn),.sub-tab-btn').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('active')));estimate();filterWorks();
-
-// ===== Google Calendar 공개 일정 연동: 일정 제목 표시 및 상태 분류 =====
-const scheduleConfig = {dates:{},events:{}};
-const calendarId = '7436af1631a54786d1452bce0262ee2998bbac06f4a31d50b84e78fe4ca15042@group.calendar.google.com';
-const calendarApiKey = 'AIzaSyBgsq9Y9WUyBw3iNhXa1a3wFyn3s_Qig6A';
-const labels={open:'가능',busy:'작업 중',full:'마감',off:'휴무',unknown:'미정'};
-const koreanToday=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-const kt=Object.fromEntries(koreanToday.map(p=>[p.type,p.value]));
-const todayKey=`${kt.year}-${kt.month}-${kt.day}`;
-let calYear=Number(kt.year),calMonth=Number(kt.month)-1;
-let selectedDate='';
-let scheduleLoaded=false;
-const displayTitle=(title,status)=>({OPEN:'접수 가능',WORK:'작업 중',FULL:'예약 마감',OFF:'휴무'})[title.toUpperCase()]||title;
-function showDay(key){const detail=document.getElementById('calendar-detail');detail.replaceChildren();const heading=document.createElement('strong');heading.textContent=key+' ('+['일','월','화','수','목','금','토'][new Date(key+'T00:00:00Z').getUTCDay()]+')';detail.append(heading);const items=scheduleConfig.events[key]||[];if(!items.length){const p=document.createElement('p');p.textContent=scheduleLoaded?'등록된 공개 일정 없음 · 예약 가능 여부는 문의 바랍니다.':'일정 확인 중 또는 확인 불가';detail.append(p);return;}const ul=document.createElement('ul');ul.className='calendar-detail-list';for(const item of items){const li=document.createElement('li');li.textContent=item.title;ul.append(li);}detail.append(ul);}
-function drawCalendar(){const grid=document.getElementById('calendar-grid');grid.replaceChildren();document.getElementById('cal-month').textContent=`${calYear}년 ${calMonth+1}월`;for(const name of ['일','월','화','수','목','금','토']){const d=document.createElement('div');d.className='weekday';d.textContent=name;grid.append(d);}let first=new Date(calYear,calMonth,1).getDay(),last=new Date(calYear,calMonth+1,0).getDate();for(let i=0;i<first;i++)grid.append(document.createElement('div'));for(let day=1;day<=last;day++){const key=`${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;const status=scheduleConfig.dates[key]||'unknown';const items=scheduleConfig.events[key]||[];const b=document.createElement('button');b.type='button';b.className='calendar-day '+status+(key===todayKey?' today':'')+(key===selectedDate?' selected':'');b.setAttribute('aria-label',key+' '+(items.map(x=>x.title).join(', ')||'미정'));b.setAttribute('aria-pressed',key===selectedDate);const number=document.createElement('span');number.textContent=day;b.append(number);for(const item of items.slice(0,2)){const tag=document.createElement('small');tag.className='event-title';tag.textContent=item.title;b.append(tag);}if(items.length>2){const more=document.createElement('small');more.className='event-more';more.textContent='+'+(items.length-2)+'개';b.append(more);}if(!items.length){const tag=document.createElement('small');tag.className='empty-day';tag.textContent=scheduleLoaded?'':'미정';b.append(tag);}b.onclick=()=>{selectedDate=key;drawCalendar();};grid.append(b);}if(selectedDate)showDay(selectedDate);else document.getElementById('calendar-detail').textContent='날짜를 선택하면 전체 작업 일정 제목을 확인할 수 있습니다.';}
-function shiftCalendar(n){const date=new Date(calYear,calMonth+n,1);calYear=date.getFullYear();calMonth=date.getMonth();selectedDate="";drawCalendar();loadSchedule();}
-const syncNote=document.getElementById('sync-note');
-let requestSeq=0;
-const dateKey=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
-const monthKey=(y,m)=>{const d=new Date(Date.UTC(y,m,1));return d.toISOString().slice(0,10);};
-const rank={open:1,busy:2,off:3,full:4};
-async function loadSchedule(){
-  const seq=++requestSeq;
-  const start=[monthKey(calYear,calMonth),todayKey].sort()[0];
-  const end=[monthKey(calYear,calMonth+1),monthKey(Number(kt.year),Number(kt.month)+5)].sort().pop();
-  syncNote.textContent='Google Calendar 일정 확인 중…';
-  try {
-    let token='', dates={}, events={};
-    do {
-      const url=new URL('https://www.googleapis.com/calendar/v3/calendars/'+encodeURIComponent(calendarId)+'/events');
-      url.search=new URLSearchParams({key:calendarApiKey,timeMin:start+'T00:00:00+09:00',timeMax:end+'T00:00:00+09:00',singleEvents:'true',maxResults:'2500',timeZone:'Asia/Seoul',...(token?{pageToken:token}:{})});
-      const res=await fetch(url,{cache:'no-store',referrerPolicy:'strict-origin-when-cross-origin'});
-      if(!res.ok)throw Error('HTTP '+res.status);
-      const data=await res.json();
-      for(const e of data.items||[]){
-        if(e.status==='cancelled')continue;
-        const title=(e.summary||'작업 일정').trim()||'작업 일정';
-        const status=({OPEN:'open',WORK:'busy',FULL:'full',OFF:'off','예약가능':'open','접수가능':'open','예약마감':'full','휴무':'off'})[title.toUpperCase().replace(/\s+/g,'')]||'busy';
-        if(!e.start||!e.end)continue;
-        const first=e.start.date||dateKey(new Date(e.start.dateTime));
-        const last=e.end.date?new Date(Date.parse(e.end.date+'T00:00:00Z')-86400000).toISOString().slice(0,10):dateKey(new Date(Date.parse(e.end.dateTime)-1));
-        for(let d=new Date(Math.max(Date.parse(first),Date.parse(start)));d.getTime()<=Math.min(Date.parse(last),Date.parse(end)-86400000);d.setUTCDate(d.getUTCDate()+1)){
-          const k=d.toISOString().slice(0,10);if(!dates[k]||rank[status]>rank[dates[k]])dates[k]=status;(events[k]??=[]).push({title:displayTitle(title,status),status});
-        }
-      }
-      token=data.nextPageToken||'';
-    }while(token);
-    if(seq!==requestSeq)return;
-    scheduleConfig.dates=dates;scheduleConfig.events=events;scheduleLoaded=true;
-    const next=Object.keys(dates).sort().find(k=>k>=todayKey&&dates[k]==='open');
-    
-    document.getElementById('schedule-next').textContent=next||'문의 후 안내';
-    syncNote.textContent='Google Calendar 연동 · '+new Date().toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul'})+' 업데이트';
-    drawCalendar();
-  }catch(err){if(seq!==requestSeq)return;scheduleConfig.dates={};scheduleConfig.events={};scheduleLoaded=false;document.getElementById('schedule-next').textContent='문의 후 안내';syncNote.textContent='일정을 불러오지 못했습니다. 캘린더 공개 설정 및 API 키 웹사이트 제한을 확인해 주세요.';drawCalendar();}
-}
-document.getElementById('cal-prev').onclick=()=>shiftCalendar(-1);document.getElementById('cal-next').onclick=()=>shiftCalendar(1);document.getElementById('cal-today').onclick=()=>{calYear=Number(kt.year);calMonth=Number(kt.month)-1;selectedDate='';drawCalendar();loadSchedule();};
-drawCalendar();loadSchedule();setInterval(loadSchedule,300000);if(location.protocol==='file:')document.getElementById('local-video-note').hidden=false;
-
-
-// HR SOUND: authorized parent/iframe navigation bridge; no customer data transmitted.
-(()=>{
- const parents=new Set(['https://artmug.kr','https://www.artmug.kr']);
- const ids=['home','about-section','schedule-section','form','price','notice','equipment','portfolio-section'];
- const tabs=['form','price','notice','equipment'];
- let parentOrigin=null, pending=false;
- const element=id=>id==='home'?document.querySelector('.brand-header-card'):document.getElementById(id);
- function publish(target){if(!parentOrigin)return;const shell=document.querySelector('.page-shell');const active=document.querySelector('.tab-panel.active')?.id||'form';const positions={};for(const id of ids){const e=element(id);if(e&&e.getClientRects().length)positions[id]=Math.round(e.getBoundingClientRect().top+window.scrollY);}
- const height=Math.ceil(shell.getBoundingClientRect().bottom+window.scrollY+parseFloat(getComputedStyle(document.body).paddingBottom||0)+4);
- parent.postMessage({type:'hr-layout-v1',positions,height,active,target:target||null},parentOrigin);}
- function queue(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;publish();});}
- addEventListener('message',e=>{if(e.source!==parent||!parents.has(e.origin)||!e.data||typeof e.data!=='object')return;const d=e.data;if(d.type==='hr-init-v1'){parentOrigin=e.origin;publish();}else if(d.type==='hr-go-v1'&&ids.includes(d.id)){parentOrigin=e.origin;if(tabs.includes(d.id))openTab(d.id,document.querySelector('.tab-btn[onclick*="'+d.id+'"]'));requestAnimationFrame(()=>publish(d.id));}});
- if(window.ResizeObserver)new ResizeObserver(queue).observe(document.querySelector('.page-shell'));addEventListener('resize',queue);addEventListener('load',queue);document.addEventListener('click',queue);
-})();
-</script>
+<script src="./script.js"></script>
 </body>
 </html>
