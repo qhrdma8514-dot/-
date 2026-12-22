@@ -257,3 +257,5 @@ h2{font-size:clamp(20px,3vw,26px);color:#254a54;letter-spacing:.015em}h2:after{w
 #equipment .hr-plugin-card strong{font-size:14px;color:var(--accent)}
 #equipment .hr-plugin-card span{font-size:13px;color:var(--muted);line-height:1.65}
 @media(max-width:560px){#equipment .hr-eq-grid,#equipment .hr-plugin-grid{grid-template-columns:1fr}#equipment .hr-plugin-group{padding:10px}#equipment .hr-eq-card{padding:14px}}
+
+.media .video-launch{cursor:pointer}.media .video-launch:focus-visible{outline:3px solid #287b80;outline-offset:-3px}.media .video-launch .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;font-size:18px}.video-item[hidden],.shorts-item[hidden],.sns-card[hidden]{display:none!important}
